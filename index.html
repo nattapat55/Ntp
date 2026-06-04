@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตรวจสอบผลการคัดเลือก 2569</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ff6f00,#ffb74d);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+background:white;
+padding:30px;
+width:90%;
+max-width:500px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+text-align:center;
+}
+
+h1{
+color:#ff6f00;
+}
+
+input{
+width:90%;
+padding:12px;
+border:2px solid #ff6f00;
+border-radius:10px;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+background:#ff6f00;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+#result{
+margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h1>🎓 ตรวจสอบผลการคัดเลือก</h1>
+
+<p>คณะกรรมการที่ปรึกษาสภานักเรียน<br>ปีการศึกษา 2569</p>
+
+<input id="studentId" placeholder="กรอกรหัสประจำตัวนักเรียน">
+
+<br>
+
+<button onclick="checkResult()">
+ตรวจสอบผล
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const passedStudents = {
+"68001":"นาย ก",
+"68002":"นาย ข",
+"68003":"นางสาว ค"
+};
+
+function checkResult(){
+
+let id=document.getElementById("studentId").value;
+let result=document.getElementById("result");
+
+if(passedStudents[id]){
+
+result.innerHTML=`
+<h2 style="color:green">🎉 Congratulations!</h2>
+<p>${passedStudents[id]}</p>
+<p>รหัสประจำตัว ${id}</p>
+<p><b>ผ่านการคัดเลือกเป็นคณะกรรมการที่ปรึกษาสภานักเรียน ปีการศึกษา 2569</b></p>
+`;
+
+}else{
+
+result.innerHTML=`
+<h2 style="color:red">❌ ไม่ผ่านการคัดเลือก</h2>
+<p>ขอขอบคุณที่สมัครเข้ารับการคัดเลือก</p>
+`;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
